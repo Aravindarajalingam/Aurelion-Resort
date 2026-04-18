@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aurelion — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    :root {
+      --gold: #C6A46C;
+      --gold-light: #dfc08e;
+      --gold-dark: #a8864e;
+      --dark: #0e0c09;
+      --dark-mid: #1a1510;
+      --card-bg: #141209;
+      --text-muted: rgba(255,255,255,0.45);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Raleway', sans-serif;
+      background: var(--dark);
+      color: white;
+      overflow: hidden;
+    }
+
+    /* ── BACKGROUND ── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        url('img1.jpg') center/cover no-repeat;
+      z-index: 0;
+    }
+    .bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(8,6,3,0.88) 0%,
+        rgba(14,10,5,0.75) 50%,
+        rgba(20,15,8,0.92) 100%
+      );
+    }
+
+    /* Subtle animated grain */
+    .bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    /* ── DECORATIVE GOLD LINES ── */
+    .deco-line {
+      position: fixed;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      width: 1px;
+      height: 60%;
+      top: 20%;
+      opacity: 0.18;
+      z-index: 1;
+    }
+    .deco-line.left  { left: 8%; }
+    .deco-line.right { right: 8%; }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    /* ── CARD ── */
+    .card {
+      width: 420px;
+      background: rgba(14, 11, 6, 0.82);
+      border: 1px solid rgba(198, 164, 108, 0.18);
+      border-radius: 4px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 40px 80px rgba(0,0,0,0.7),
+        inset 0 1px 0 rgba(198,164,108,0.12);
+      overflow: hidden;
+      animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CARD TOP ORNAMENT ── */
+    .card-ornament {
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    /* ── HEADER ── */
+    .card-header {
+      padding: 44px 44px 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    .monogram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(198,164,108,0.35);
+      border-radius: 50%;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .monogram::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(198,164,108,0.15);
+    }
+    .monogram span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--gold);
+      font-style: italic;
+      letter-spacing: -1px;
+    }
+
+    .card-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card-header p {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      font-weight: 400;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 44px;
+      margin-bottom: 32px;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(198,164,108,0.15);
+    }
+    .divider span {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* ── FORM ── */
+    .card-body {
+      padding: 0 44px 44px;
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .field input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(198,164,108,0.15);
+      border-radius: 2px;
+      padding: 14px 16px;
+      color: white;
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+      outline: none;
+    }
+
+    .field input::placeholder {
+      color: rgba(255,255,255,0.2);
+      font-weight: 300;
+    }
+
+    .field input:focus {
+      border-color: rgba(198,164,108,0.55);
+      background: rgba(198,164,108,0.04);
+      box-shadow: 0 0 0 3px rgba(198,164,108,0.06);
+    }
+
+    .error {
+      font-size: 11px;
+      color: #e07070;
+      margin-top: 7px;
+      letter-spacing: 0.3px;
+      min-height: 16px;
+    }
+
+    /* ── FORGOT ── */
+    .forgot-row {
+      text-align: right;
+      margin-bottom: 30px;
+      margin-top: -10px;
+    }
+    .forgot-row a {
+      font-size: 11px;
+      color: var(--gold);
+      opacity: 0.6;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s;
+    }
+    .forgot-row a:hover { opacity: 1; }
+
+    /* ── SUBMIT BUTTON ── */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      background-size: 200% 100%;
+      background-position: right center;
+      border: none;
+      border-radius: 2px;
+      color: #0e0c09;
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-position 0.4s ease, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 8px 24px rgba(198,164,108,0.2);
+    }
+
+    .btn-submit:hover {
+      background-position: left center;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(198,164,108,0.32);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* ── FOOTER ── */
+    .card-footer {
+      padding: 18px 44px 26px;
+      text-align: center;
+      border-top: 1px solid rgba(198,164,108,0.08);
+    }
+    .card-footer p {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+    .card-footer a {
+      color: var(--gold);
+      opacity: 0.7;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .card-footer a:hover { opacity: 1; }
+
+    /* ── BOTTOM WORDMARK ── */
+    .wordmark {
+      position: fixed;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 6px;
+      color: rgba(198,164,108,0.3);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="deco-line left"></div>
+  <div class="deco-line right"></div>
+
+  <div class="wrapper">
+    <div class="card">
+
+      <div class="card-ornament"></div>
+
+      <div class="card-header">
+        <div class="monogram"><span>A</span></div>
+        <h1>Welcome Back</h1>
+        <p>Aurelion Members</p>
+      </div>
+
+      <div class="divider"><span>Sign In</span></div>
+
+      <div class="card-body">
+        <form onsubmit="return validateForm()">
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com" autocomplete="email"/>
+            <div id="emailError" class="error"></div>
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+            <div id="passwordError" class="error"></div>
+          </div>
+
+          <div class="forgot-row">
+            <a href="#">Forgot your password?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">Sign In to Aurelion</button>
+
+        </form>
+      </div>
+
+      <div class="card-footer">
+        <p>New to Aurelion? <a href="#">Create an account</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wordmark">Aurelion</div>
+
+  <script>
+    function validateForm() {
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const emailErr = document.getElementById('emailError');
+      const passErr  = document.getElementById('passwordError');
+      const pattern  = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+
+      emailErr.textContent = '';
+      passErr.textContent  = '';
+      let valid = true;
+
+      if (!email) {
+        emailErr.textContent = 'Email address is required.';
+        valid = false;
+      } else if (!pattern.test(email)) {
+        emailErr.textContent = 'Please enter a valid email address.';
+        valid = false;
+      }
+
+      if (!password) {
+        passErr.textContent = 'Password is required.';
+        valid = false;
+      } else if (password.length < 6) {
+        passErr.textContent = 'Password must be at least 6 characters.';
+        valid = false;
+      }
+
+      return valid;
+    }
+  
+  function validateForm() {
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const emailErr = document.getElementById('emailError');
+    const passErr  = document.getElementById('passwordError');
+    const pattern  = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+
+    emailErr.textContent = '';
+    passErr.textContent  = '';
+    let valid = true;
+
+    if (!email) {
+      emailErr.textContent = 'Email address is required.';
+      valid = false;
+    } else if (!pattern.test(email)) {
+      emailErr.textContent = 'Please enter a valid email address.';
+      valid = false;
+    }
+
+    if (!password) {
+      passErr.textContent = 'Password is required.';
+      valid = false;
+    } else if (password.length < 6) {
+      passErr.textContent = 'Password must be at least 6 characters.';
+      valid = false;
+    }
+
+
+    if (valid) {
+      alert("✅ Sign in successful!");
+
+      // 🔄 Redirect after 1 second
+      setTimeout(() => {
+        window.location.href = "file:///C:/Users/Barveen/OneDrive/Desktop/HTML/Aurelion%20Resort%20&%20Spa%20%C2%B7%20Est.%201987.html";
+      }, 1000);
+    }
+
+    return false; 
+  }
+</script>
+</body>
+</html>
